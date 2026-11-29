@@ -95,11 +95,9 @@ html,body{background:#000!important}
 <script>
 // DOUYIN_REFERENCE_STYLE_V1 pink particle spiral
 tree=function(){
- const t=Date.now();
- ctx.save();ctx.strokeStyle='rgba(255,40,190,.9)';ctx.shadowColor='#ff38cc';ctx.shadowBlur=22;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(W/2,H*.79,W*.34,Math.max(12,H*.027),0,0,Math.PI*2);ctx.stroke();ctx.restore();
- for(let q of particles){let u=Math.max(0,Math.min(1,(q.y+420)/420)),a=q.a+angle*.22+t/6000,rr=(15+u*215)*(1+Math.sin(a*5+t/850)*.035),p=project(rr*Math.cos(a),q.y,rr*Math.sin(a)),tw=.35+.65*(.5+.5*Math.sin(t/430+q.phase)),size=(.55+q.sz*1.15)*p.scale;ctx.globalAlpha=tw;ctx.fillStyle=q.h<.25?'#ffd3f4':q.h<.55?'#ff70d6':q.h<.78?'#ff45b8':'#f7b46a';ctx.shadowBlur=8+size*4;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill();}
- ctx.globalAlpha=1;ctx.beginPath();for(let i=0;i<=900;i++){let u=i/900,a=u*Math.PI*24+angle*.25+t/7000,r=18+u*205,p=project(r*Math.cos(a),-420+u*420,r*Math.sin(a));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.strokeStyle='rgba(255,160,228,.48)';ctx.lineWidth=1.4;ctx.shadowColor='#ff5ecb';ctx.shadowBlur=12;ctx.stroke();
- let sp=project(0,-430,0);ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(t/2200);ctx.fillStyle='#fff6c8';ctx.shadowColor='#ffb9ec';ctx.shadowBlur=35;ctx.beginPath();for(let i=0;i<10;i++){let r=i%2?12:30,a=i*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();
- for(let i=0;i<160;i++){let a=i*2.399+t/3000,r=230+Math.sin(t/600+i)*8,p=project(r*Math.cos(a),8+Math.sin(i)*5,r*Math.sin(a));ctx.fillStyle=i%3?'#ff75d9':'#fff0bd';ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t/500+i));ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
-};
-</script></body></html>
+ const t=Date.now(),cx=W/2,base=H*.77,top=H*.27,height=base-top,maxR=Math.min(W*.28,H*.30);
+ for(let layer=0;layer<9;layer++){let yy=top+height*(layer/9),rr=maxR*(layer/9+.06);for(let j=0;j<130;j++){let a=j/130*Math.PI*2+layer*.37+t/5000,x=cx+rr*Math.cos(a),y=yy+rr*Math.sin(a)*.23,flick=.5+.5*Math.sin(t/360+j*1.7+layer);ctx.globalAlpha=.3+.7*flick;ctx.fillStyle=j%5===0?'#ffd78a':j%3===0?'#ff9be4':'#ff43c8';ctx.shadowBlur=9;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(x,y,1.2+flick*2.1,0,Math.PI*2);ctx.fill();}}
+ ctx.beginPath();for(let k=0;k<=1000;k++){let u=k/1000,a=u*Math.PI*18+t/4500,r=maxR*u,x=cx+r*Math.cos(a),y=top+height*u;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(255,150,230,.75)';ctx.lineWidth=2;ctx.shadowBlur=18;ctx.shadowColor='#ff36c9';ctx.stroke();
+ ctx.beginPath();ctx.ellipse(cx,base+12,maxR*1.15,Math.max(12,maxR*.15),0,0,Math.PI*2);ctx.strokeStyle='#ff55cf';ctx.lineWidth=3;ctx.shadowBlur=25;ctx.stroke();
+ ctx.save();ctx.translate(cx,top-8);ctx.rotate(t/2000);ctx.fillStyle='#fff5bf';ctx.shadowColor='#ffb8ef';ctx.shadowBlur=36;ctx.beginPath();for(let i=0;i<10;i++){let rad=i%2?10:28,a=i*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}ctx.closePath();ctx.fill();ctx.restore();ctx.globalAlpha=1;
+};</script></body></html>
