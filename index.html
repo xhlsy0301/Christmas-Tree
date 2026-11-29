@@ -54,6 +54,8 @@ show(0);
 </script>
 <meta name="theme-color" content="#020611"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+<script>
 // opening fade and typewriter wishes
-(()=>{let intro=document.getElementById('intro'),btn=document.getElementById('enter'),wish=document.getElementById('typedWish');btn.addEventListener('click',()=>{intro.classList.add('fade');setTimeout(()=>intro.style.display='none',1450);let message='愿你被温柔拥抱，愿每个梦想都在星光下悄然绽放。圣诞快乐！';let j=0;wish.textContent='';let typer=setInterval(()=>{wish.textContent=message.slice(0,++j);if(j>=message.length){clearInterval(typer);setTimeout(()=>wish.style.opacity='0',7000)}},90)});})();
+(()=>{let intro=document.getElementById('intro'),btn=document.getElementById('enter'),wish=document.getElementById('typedWish');btn.addEventListener('click',()=>{intro.classList.add('fade');setTimeout(()=>intro.style.display='none',1450);let message='愿你被温柔拥抱，愿每个梦想都在星光下悄然绽放。圣诞快乐！';let j=0;wish.textContent='';wish.style.opacity='1';let typer=setInterval(()=>{wish.textContent=message.slice(0,++j);if(j>=message.length){clearInterval(typer);setTimeout(()=>wish.style.opacity='0',7000)}},90)});})();
+</script>
 </body></html>
