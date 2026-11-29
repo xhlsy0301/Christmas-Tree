@@ -79,4 +79,9 @@ show(0);
 })();
 </script>
 <style>
-</body></html>
+<style>
+#treeRepairCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
+.head,.controls,.hint,.photoLabel,#typedWish{position:absolute;z-index:8}
+</style><canvas id="treeRepairCanvas"></canvas><script>
+(()=>{const el=document.getElementById('treeRepairCanvas'),g=el.getContext('2d');let w,h,d=1,turn=0;function fit(){w=innerWidth;h=innerHeight;d=Math.min(devicePixelRatio||1,2);el.width=w*d;el.height=h*d;g.setTransform(d,0,0,d,0,0)}fit();addEventListener('resize',fit);const dots=Array.from({length:3200},()=>({u:Math.random(),a:Math.random()*6.28,r:.6+Math.random()*2.2,p:Math.random()*6.28}));function draw(){g.clearRect(0,0,w,h);turn+=.003;const cx=w*.5,top=h*.24,bottom=h*.78,H=bottom-top,R=Math.min(w*.29,h*.31);for(const q of dots){let u=q.u,y=top+u*H,rad=R*u,a=q.a+turn*2,x=cx+rad*Math.cos(a),pulse=.35+.65*Math.sin(Date.now()/420+q.p);g.globalAlpha=.25+.75*pulse;g.fillStyle=u>.8?'#ffe7a7':u>.45?'#ff9be5':'#ff38c8';g.shadowColor=g.fillStyle;g.shadowBlur=10;g.beginPath();g.arc(x,y,q.r*pulse,0,6.28);g.fill()}g.globalAlpha=1;g.beginPath();for(let i=0;i<=900;i++){let u=i/900,a=u*24*Math.PI+turn*2.4,r=R*u,x=cx+r*Math.cos(a),y=top+H*u;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='rgba(255,175,240,.9)';g.lineWidth=2.2;g.shadowColor='#ff3dca';g.shadowBlur=20;g.stroke();for(let tier=1;tier<=8;tier++){let u=tier/9,y=top+H*u,rr=R*u;for(let j=0;j<8;j++){let a=j*2.4+turn,x=cx+rr*Math.cos(a);g.beginPath();g.arc(x,y,4+Math.sin(Date.now()/400+j+tier)*1.5,0,6.28);g.fillStyle=['#fff0bc','#ff75d5','#c5eaff'][j%3];g.shadowBlur=15;g.shadowColor=g.fillStyle;g.fill()}}g.beginPath();g.ellipse(cx,bottom+10,R*1.15,Math.max(10,R*.12),0,0,6.28);g.strokeStyle='#ff55d3';g.lineWidth=3;g.shadowBlur=24;g.stroke();g.save();g.translate(cx,top-16);g.rotate(turn*1.4);g.fillStyle='#fff6c8';g.shadowBlur=35;g.shadowColor='#ffb8ef';g.beginPath();for(let i=0;i<10;i++){let rr=i%2?12:34,a=i*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();g.restore();g.globalAlpha=1;requestAnimationFrame(draw)}draw()})();
+</script></body></html>
