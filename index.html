@@ -58,4 +58,16 @@ show(0);
 // opening fade and typewriter wishes
 (()=>{let intro=document.getElementById('intro'),btn=document.getElementById('enter'),wish=document.getElementById('typedWish');btn.addEventListener('click',()=>{intro.classList.add('fade');setTimeout(()=>intro.style.display='none',1450);let message='愿你被温柔拥抱，愿每个梦想都在星光下悄然绽放。圣诞快乐！';let j=0;wish.textContent='';wish.style.opacity='1';let typer=setInterval(()=>{wish.textContent=message.slice(0,++j);if(j>=message.length){clearInterval(typer);setTimeout(()=>wish.style.opacity='0',7000)}},90)});})();
 </script>
+
+<script>
+/* EMERGENCY INTRO BUTTON FIX */
+(function(){
+ const b=document.getElementById('enter'), intro=document.getElementById('intro'), wish=document.getElementById('typedWish');
+ if(!b||!intro)return;
+ b.onclick=function(ev){if(ev)ev.preventDefault(); intro.style.opacity='0';intro.style.pointerEvents='none';
+ setTimeout(function(){intro.style.display='none';},800);
+ if(wish){wish.style.opacity='1';const msg='愿你被温柔拥抱，愿每个梦想都在星光下悄然绽放。圣诞快乐！';wish.textContent='';let i=0;const t=setInterval(function(){wish.textContent=msg.slice(0,++i);if(i>=msg.length){clearInterval(t);setTimeout(function(){wish.style.opacity='0';},7000)}},80);}
+ };
+})();
+</script>
 </body></html>
