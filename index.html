@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冬日圣诞树 ✦ Merry Christmas</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050c18;color:#fff;font-family:Georgia,"Microsoft YaHei",serif}
+body{background:radial-gradient(ellipse at 50% 80%,#163a42 0,#0a1728 40%,#020711 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+h1{position:absolute;top:5%;width:100%;text-align:center;font-size:clamp(24px,4vw,52px);letter-spacing:.2em;font-weight:400;color:#f5e8c9;text-shadow:0 0 18px #e5c87866}
+.subtitle{position:absolute;top:13%;text-align:center;color:#c6d8df;letter-spacing:.32em;font-size:12px}
+#hint{position:absolute;bottom:5%;text-align:center;font-size:12px;letter-spacing:.18em;color:#b6d0d4;opacity:.8}
+#controls{position:absolute;right:20px;top:20px;display:flex;gap:8px;pointer-events:auto}
+button{border:1px solid #d6bd7a55;background:#142536aa;color:#f4e8c6;padding:10px 14px;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px);letter-spacing:.08em}
+button:hover{background:#35485b}
+</style></head>
+<body><canvas id="c"></canvas><div id="ui"><h1>MERRY CHRISTMAS</h1><div class="subtitle">✧ A LITTLE WINTER MAGIC ✧</div><div id="hint">点击树上的光点 · 让祝福闪耀</div></div><div id="controls"><button id="lights">灯光：闪烁</button><button id="snow">雪：开启</button></div>
+<script>
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,flake=[],orn=[],stars=[],lights=true,snowOn=true,burst=[];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);buildTree();flakes()}
+function buildTree(){orn=[];let cx=W/2,base=H*.83,top=H*.20,height=base-top,half=Math.min(W*.28,H*.35);for(let i=0;i<440;i++){let t=Math.random(),y=top+t*height,spread=t*half,x=cx+(Math.random()*2-1)*spread;let edge=Math.abs(x-cx)/Math.max(spread,1);if(edge<1){orn.push({x,y,r:Math.random()*2.2+0.7,h:Math.random()*360,tw:Math.random()*6.28,kind:Math.random()})}}stars=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.5,tw:Math.random()*6.28}))}
+function flakes(){flake=Array.from({length:Math.floor(W/3)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.5,v:Math.random()*1.2+.3,dr:Math.random()*1.4}))}
+function tree(){let cx=W/2,top=H*.2,base=H*.83,height=base-top,half=Math.min(W*.29,H*.37);ctx.shadowBlur=25;ctx.shadowColor="#00a87a";for(let layer=0;layer<6;layer++){let t=layer/6,y=top+t*height,spread=t*half;ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx-spread,y+height*.19);ctx.lineTo(cx+spread,y+height*.19);ctx.closePath();let grad=ctx.createLinearGradient(cx-spread,y,cx+spread,y+height*.2);grad.addColorStop(0,"#064b38");grad.addColorStop(.5,"#13734b");grad.addColorStop(1,"#04372f");ctx.fillStyle=grad;ctx.fill()}ctx.shadowBlur=0;
+ // garland spirals
+ ctx.lineWidth=2;ctx.strokeStyle="#e4c66c";ctx.shadowColor="#f8d976";ctx.shadowBlur=9;for(let s=0;s<5;s++){ctx.beginPath();for(let i=0;i<=220;i++){let t=i/220,y=top+t*height*.85,spread=t*half*.88,angle=t*10*Math.PI+s*.35,x=cx+Math.sin(angle)*spread;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}ctx.shadowBlur=0;
+ // trunk
+ ctx.fillStyle="#67432d";ctx.fillRect(cx-13,base-4,26,H*.08);
+ // star topper
+ let sy=top-8;ctx.save();ctx.translate(cx,sy);ctx.rotate(-Math.PI/2);ctx.fillStyle="#ffe7a0";ctx.shadowColor="#ffdf70";ctx.shadowBlur=30;ctx.beginPath();for(let i=0;i<10;i++){let r=i%2===0?22:9,a=i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();ctx.shadowBlur=0;
+}
+function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{ctx.globalAlpha=.35+.55*Math.sin(s.tw+=.025);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+tree();orn.forEach(o=>{let blink=lights?(0.45+.55*Math.sin(o.tw+=.04)):1;ctx.globalAlpha=blink;ctx.fillStyle=o.kind<.35?"#e9bd53":o.kind<.7?"#d45c61":"#91d6cb";ctx.shadowBlur=10;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(o.x,o.y,o.r*(o.kind>.7?1.5:2.6),0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;ctx.globalAlpha=1;
+if(snowOn)flake.forEach(f=>{ctx.fillStyle="#fff";ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y*.008)*f.dr;if(f.y>H){f.y=-5;f.x=Math.random()*W}});ctx.globalAlpha=1;
+burst.forEach(b=>{b.life--;ctx.globalAlpha=Math.max(0,b.life/60);ctx.fillStyle="#ffe4a1";ctx.shadowBlur=12;ctx.shadowColor="#ffd66e";ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();b.x+=b.vx;b.y+=b.vy;b.vy+=.04});burst=burst.filter(b=>b.life>0);ctx.shadowBlur=0;requestAnimationFrame(draw)}
+canvas.addEventListener('click',e=>{let x=e.clientX,y=e.clientY;for(let i=0;i<35;i++){let a=Math.random()*6.28,v=Math.random()*3+1;burst.push({x,y,r:Math.random()*2+1,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60})}});
+document.getElementById('lights').onclick=()=>{lights=!lights;document.getElementById('lights').textContent='灯光：'+(lights?'闪烁':'静止')};document.getElementById('snow').onclick=()=>{snowOn=!snowOn;document.getElementById('snow').textContent='雪：'+(snowOn?'开启':'关闭')};
+addEventListener('resize',resize);resize();draw();
+</script></body></html>
