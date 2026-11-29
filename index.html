@@ -92,4 +92,14 @@ html,body{background:#000!important}
 #typedWish{top:13%!important;color:#fff!important;text-shadow:0 0 15px #ff75d6!important}
 @media(max-width:600px){.head{top:5%!important}.head h1{font-size:clamp(24px,7vw,38px)!important}.head p{font-size:10px!important}#typedWish{top:13%!important}}
 </style>
-</body></html>
+<script>
+// DOUYIN_REFERENCE_STYLE_V1 pink particle spiral
+tree=function(){
+ const t=Date.now();
+ ctx.save();ctx.strokeStyle='rgba(255,40,190,.9)';ctx.shadowColor='#ff38cc';ctx.shadowBlur=22;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(W/2,H*.79,W*.34,Math.max(12,H*.027),0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ for(let q of particles){let u=Math.max(0,Math.min(1,(q.y+420)/420)),a=q.a+angle*.22+t/6000,rr=(15+u*215)*(1+Math.sin(a*5+t/850)*.035),p=project(rr*Math.cos(a),q.y,rr*Math.sin(a)),tw=.35+.65*(.5+.5*Math.sin(t/430+q.phase)),size=(.55+q.sz*1.15)*p.scale;ctx.globalAlpha=tw;ctx.fillStyle=q.h<.25?'#ffd3f4':q.h<.55?'#ff70d6':q.h<.78?'#ff45b8':'#f7b46a';ctx.shadowBlur=8+size*4;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;ctx.beginPath();for(let i=0;i<=900;i++){let u=i/900,a=u*Math.PI*24+angle*.25+t/7000,r=18+u*205,p=project(r*Math.cos(a),-420+u*420,r*Math.sin(a));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.strokeStyle='rgba(255,160,228,.48)';ctx.lineWidth=1.4;ctx.shadowColor='#ff5ecb';ctx.shadowBlur=12;ctx.stroke();
+ let sp=project(0,-430,0);ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(t/2200);ctx.fillStyle='#fff6c8';ctx.shadowColor='#ffb9ec';ctx.shadowBlur=35;ctx.beginPath();for(let i=0;i<10;i++){let r=i%2?12:30,a=i*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();
+ for(let i=0;i<160;i++){let a=i*2.399+t/3000,r=230+Math.sin(t/600+i)*8,p=project(r*Math.cos(a),8+Math.sin(i)*5,r*Math.sin(a));ctx.fillStyle=i%3?'#ff75d9':'#fff0bd';ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t/500+i));ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+};
+</script></body></html>
